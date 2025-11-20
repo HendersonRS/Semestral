@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inicio – NIBARRA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-menu">
+      <div class="logo-wrapper">
+        <img src="imagenes/logo.png" alt="Logo NIBARRA" class="logo" />
+        <span class="brand">NIBARRA – Mantenimiento</span>
+      </div>
+      <div class="right-controls">
+        <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+    <nav id="navbar" class="topnav">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="mantenimiento.html">Mantenimiento</a>
+      <a href="trabajos.html">Trabajos</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="login.html">Acceso</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <section class="hero">
+      <h1>Bienvenido al Sistema de Mantenimiento <span class="brand-name">NIBARRA</span></h1>
+      <p class="section-desc">
+        Desde este panel puedes gestionar servicios, ver el calendario de mantenimientos, revisar el estado
+        de los trabajos y consultar el chatbot de soporte.
+      </p>
+
+     <div class="card-grid hero-grid">
+  <!-- Card 1: Instalación eléctrica -->
+  <article class="caja-innovadora card-anim">
+    <img src="imagenes/trabajo1.jpg" alt="Instalación eléctrica industrial" />
+    <h3>Instalación Eléctrica</h3>
+    <p>Montaje y mantenimiento de tableros eléctricos industriales.</p>
+    <a class="btn btn-outline" href="servicios.html">Ir a Servicios</a>
+  </article>
+
+  <!-- Card 2: Aire acondicionado -->
+  <article class="caja-innovadora card-anim">
+    <img src="imagenes/trabajo2.jpg" alt="Mantenimiento aire acondicionado industrial" />
+    <h3>Aire Acondicionado</h3>
+    <p>Revisión, limpieza y pruebas de sistemas de climatización.</p>
+    <a class="btn btn-outline" href="calendario.html">Ver Calendario</a>
+  </article>
+
+  <!-- Card 3: Equipos de cómputo -->
+  <article class="caja-innovadora card-anim">
+    <img src="imagenes/trabajo3.jpg" alt="Mantenimiento preventivo de equipos de cómputo" />
+    <h3>Equipos de Cómputo</h3>
+    <p>Mantenimiento preventivo de PCs para evitar fallas en operación.</p>
+    <a class="btn btn-outline" href="mantenimiento.html">Ver Mantenimientos</a>
+  </article>
+
+
+        <article class="caja-innovadora card-anim">
+          <h3>Chatbot</h3>
+          <p>Asistente virtual para dudas sobre el sistema de mantenimiento.</p>
+          <a class="btn btn-outline" href="chatbot.html">Usar Chatbot</a>
+        </article>
+
+        <article class="caja-innovadora card-anim">
+          <h3>Acceso Interno</h3>
+          <p>Ingreso controlado al panel administrativo de equipos.</p>
+          <a class="btn btn-outline" href="login.html">Ir a Acceso</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 NIBARRA – Sistema de Mantenimiento.</p>
+  </footer>
+
+  <!-- JS: menú + tema oscuro + animación de entrada -->
+  <script>
+    function toggleMenu() {
+      var nav = document.getElementById("navbar");
+      if (nav) nav.classList.toggle("responsive");
+    }
+
+    function initThemeToggle() {
+      var btn = document.getElementById("themeToggle");
+      var body = document.body;
+      if (!btn) return;
+
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark") body.classList.add("dark-mode");
+
+      btn.addEventListener("click", function () {
+        body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          body.classList.contains("dark-mode") ? "dark" : "light"
+        );
+        btn.classList.remove("animate-toggle");
+        void btn.offsetWidth;
+        btn.classList.add("animate-toggle");
+      });
+    }
+
+    function initCardAnimations() {
+      var cards = document.querySelectorAll(".card-anim");
+      cards.forEach(function (card, index) {
+        card.style.animationDelay = (index * 0.08) + "s";
+        card.classList.add("card-visible");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      initThemeToggle();
+      initCardAnimations();
+    });
+  </script>
+</body>
+</html>

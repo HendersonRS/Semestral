@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chatbot – NIBARRA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER IGUAL AL DE INDEX -->
+  <header>
+    <div class="logo-menu">
+      <div class="logo-wrapper">
+        <img src="imagenes/logo.png" alt="Logo NIBARRA" class="logo" />
+        <span class="brand">NIBARRA – Mantenimiento</span>
+      </div>
+      <div class="right-controls">
+        <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema"></button>
+        <button class="hamburger" onclick="toggleMenu()">☰</button>
+      </div>
+    </div>
+    <nav id="navbar" class="topnav">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="mantenimiento.html">Mantenimiento</a>
+      <a href="trabajos.html">Trabajos</a>
+      <a href="chatbot.html">Chatbot</a>
+      <a href="login.html">Acceso</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chat-section">
+      <h2>Chatbot de Ayuda</h2>
+      <p class="section-desc">
+        Escríbele al asistente sobre servicios, calendario, tipos de mantenimiento o acceso al sistema.
+      </p>
+
+      <div class="chat-container">
+        <div id="mensajes" class="mensajes"></div>
+        <div class="chat-input-row">
+          <input
+            type="text"
+            id="mensajeInput"
+            placeholder="Escribe aquí tu duda..."
+          />
+          <button id="chatSend" class="btn">Enviar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 NIBARRA – Sistema de Mantenimiento.</p>
+  </footer>
+
+  <!-- JS: menú + tema + CHATBOT -->
+  <script>
+    // ===== Menú hamburguesa =====
+    function toggleMenu() {
+      var nav = document.getElementById("navbar");
+      if (nav) nav.classList.toggle("responsive");
+    }
+
+    // ===== Tema oscuro =====
+    function initThemeToggle() {
+      var btn = document.getElementById("themeToggle");
+      var body = document.body;
+      if (!btn) return;
+
+      var saved = localStorage.getItem("theme");
+      if (saved === "dark") body.classList.add("dark-mode");
+
+      btn.addEventListener("click", function () {
+        body.classList.toggle("dark-mode");
+        localStorage.setItem(
+          "theme",
+          body.classList.contains("dark-mode") ? "dark" : "light"
+        );
+        btn.classList.remove("animate-toggle");
+        void btn.offsetWidth;
+        btn.classList.add("animate-toggle");
+      });
+    }
+
+    // ===== Chatbot =====
+    var chatBox = null;
+    var chatInput = null;
+    var chatHistory = [];
+
+    function addChatMessage(sender, text, save) {
+      if (save === undefined) save = true;
+      if (!chatBox) return;
+
+      var msg = document.createElement("div");
+      msg.className = sender === "user" ? "msg user" : "msg bot";
+
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML = text.replace(/\n/g, "<br>");
+
+      msg.appendChild(bubble);
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      if (save) {
+        chatHistory.push({ sender: sender, text: text });
+        localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
+      }
+    }
+
+    function showTyping() {
+      if (!chatBox) return null;
+      var msg = document.createElement("div");
+      msg.className = "msg bot";
+      var bubble = document.createElement("div");
+      bubble.className = "bubble typing";
+      bubble.textContent = "...";
+      msg.appendChild(bubble);
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      return msg;
+    }
+
+    function generarRespuesta(textoUsuario) {
+      var t = textoUsuario.toLowerCase();
+
+      if (t.includes("hola") || t.includes("buenas"))
+        return "¡Hola! 👋 Soy el bot de NIBARRA. Pregúntame por servicios, calendario, mantenimiento o acceso.";
+
+      if (t.includes("servicio") || t.includes("equipo"))
+        return "En la página <b>Servicios</b> puedes registrar equipos y tipos de servicio. Se guarda la fecha de ingreso y puedes hacer seguimiento.";
+
+      if (t.includes("calendario") || t.includes("agenda"))
+        return "En <b>Calendario</b> ves el mes actual y puedes navegar con las flechas para revisar los mantenimientos programados. 📅";
+
+      if (
+        t.includes("mantenimiento") ||
+        t.includes("predictivo") ||
+        t.includes("preventivo") ||
+        t.includes("correctivo")
+      )
+        return "El sistema maneja mantenimiento <b>predictivo</b>, <b>preventivo</b> y <b>correctivo</b>. En la página <b>Mantenimiento</b> se muestra el porcentaje de avance.";
+
+      if (
+        t.includes("acceso") ||
+        t.includes("login") ||
+        t.includes("usuario") ||
+        t.includes("contraseña")
+      )
+        return "Para entrar al panel interno usa la página <b>Acceso</b> con usuario <b>admin</b> y contraseña <b>admin123</b>.";
+
+      if (t.includes("mysql") || t.includes("base de datos") || t.includes("replica"))
+        return "Este prototipo usa una base MySQL llamada <b>mantenimiento</b> y puede trabajar con replicación maestro–esclavo configurada con Vagrant.";
+
+      return "No estoy seguro de haber entendido 🤔. Intenta preguntar por <b>servicios</b>, <b>calendario</b>, <b>mantenimiento</b> o <b>acceso</b>.";
+    }
+
+    function enviarMensaje() {
+      if (!chatInput || !chatBox) return;
+      var texto = chatInput.value.trim();
+      if (!texto) return;
+
+      addChatMessage("user", texto);
+      chatInput.value = "";
+
+      var typing = showTyping();
+
+      setTimeout(function () {
+        if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+        var resp = generarRespuesta(texto);
+        addChatMessage("bot", resp);
+      }, 700);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      initThemeToggle();
+
+      chatBox = document.getElementById("mensajes");
+      chatInput = document.getElementById("mensajeInput");
+      var btn = document.getElementById("chatSend");
+
+      // Cargar historial
+      try {
+        var guardado = localStorage.getItem("chatHistory");
+        chatHistory = guardado ? JSON.parse(guardado) : [];
+      } catch (e) {
+        chatHistory = [];
+      }
+
+      if (chatHistory.length === 0) {
+        addChatMessage(
+          "bot",
+          "Bienvenido al chatbot de mantenimiento de <b>NIBARRA</b> 💜<br>Escribe tu duda sobre servicios, calendario, mantenimiento o acceso.",
+          false
+        );
+      } else {
+        for (var i = 0; i < chatHistory.length; i++) {
+          addChatMessage(chatHistory[i].sender, chatHistory[i].text, false);
+        }
+      }
+
+      if (btn) btn.addEventListener("click", enviarMensaje);
+
+      if (chatInput) {
+        chatInput.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            enviarMensaje();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

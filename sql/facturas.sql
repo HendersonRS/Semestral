@@ -1,0 +1,22 @@
+USE mantenimiento;
+
+CREATE TABLE IF NOT EXISTS facturas (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  numero VARCHAR(20) NOT NULL UNIQUE,
+  fecha DATETIME NOT NULL,
+  cliente_nombre VARCHAR(150) NOT NULL,
+  cliente_ruc VARCHAR(50) NOT NULL,
+  cliente_direccion VARCHAR(255) DEFAULT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS factura_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  factura_id INT NOT NULL,
+  descripcion VARCHAR(255) NOT NULL,
+  cantidad INT NOT NULL,
+  precio_unitario DECIMAL(10,2) NOT NULL,
+  subtotal DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (factura_id) REFERENCES facturas(id) ON DELETE CASCADE
+);

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Acceso – NIBARRA</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+    }
+    main {
+      max-width: 400px;
+      padding: 0;
+    }
+    .login-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px;
+      width: 360px;
+      box-shadow: 0 20px 40px rgba(40, 16, 78, 0.4);
+      text-align: center;
+    }
+    .login-card h2 { margin-bottom: 20px; color: #2d1b4f; }
+    .input-group { margin-bottom: 16px; text-align: left; }
+    .input-group label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #4b295f; }
+    .input-group input {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #d4bbff; outline: none;
+    }
+    .btn-login {
+      width: 100%; background: #8b5cf6; border: none; color: white;
+      padding: 10px 0; border-radius: 999px; font-size: 1rem; cursor: pointer;
+    }
+    .error { color: red; margin-top: 10px; font-size: 0.9rem; display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="login-card">
+      <img src="imagenes/logo.png" alt="Logo" class="logo" style="margin-bottom: 15px;" />
+      <h2>Inicio de Sesión</h2>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" required />
+        </div>
+        <div class="input-group">
+          <label for="contrasena">Contraseña</label>
+          <input type="password" id="contrasena" required />
+        </div>
+        <button class="btn-login" type="submit">Acceder</button>
+        <p class="error" id="errorMsg">Credenciales inválidas</p>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("loginForm");
+      var errorMsg = document.getElementById("errorMsg");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var user = document.getElementById("usuario").value.trim();
+        var pass = document.getElementById("contrasena").value.trim();
+        if (user === "admin" && pass === "admin123"){
+          window.location.href = "servicios.html";
+        } else {
+          errorMsg.style.display = "block";
+          errorMsg.textContent = "Usuario o contraseña incorrectos";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

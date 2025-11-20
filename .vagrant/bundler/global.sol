@@ -1,0 +1,1 @@
+{"dependencies":[["vagrant-reload",["= 0.0.1"]],["net-ssh",[">= 2.6.5","< 8.0.0"]],["net-scp",[">= 1.1"]],["log4r",["~> 1.1"]],["vagrant-scp",["= 0.5.9"]]],"checksum":"ab8e902b251fb9fc518ca762ed68f5cac17ad3404b91b9ade5b411620c0aaf7a","vagrant_version":"2.4.9"}
